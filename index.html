@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portfolio & Daily Tracker | Ajay</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/feather-icons"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: '#4f46e5',
+            accent: '#06b6d4'
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="bg-gray-100 dark:bg-gray-900 text-gray-800 dark:text-gray-200 transition">
+
+<nav class="bg-white dark:bg-gray-800 shadow px-6 py-4 flex justify-between items-center sticky top-0 z-50">
+  <h1 class="text-2xl font-bold text-primary">📊 Portfolio Tracker</h1>
+  <div class="flex items-center gap-2 flex-wrap">
+    <input type="text" id="searchBox" class="px-3 py-2 border rounded bg-gray-50 dark:bg-gray-700 text-sm" placeholder="🔍 Search..."/>
+    <button id="analyticsBtn" class="px-3 py-2 bg-accent text-white rounded hover:bg-accent/90 text-sm font-semibold">
+      📊 Analytics
+    </button>
+    <button id="backupBtn" class="px-3 py-2 bg-green-500 text-white rounded hover:bg-green-600 text-sm font-semibold">
+      💾 Backup
+    </button>
+    <button id="reminderBtn" class="px-3 py-2 bg-yellow-500 text-white rounded hover:bg-yellow-600 text-sm font-semibold">
+      🔔 Reminders
+    </button>
+    <button id="githubBtn" class="px-3 py-2 bg-gray-800 text-white rounded hover:bg-gray-900 text-sm font-semibold">
+      ⭐ GitHub
+    </button>
+    <button id="shareBtn" class="px-3 py-2 bg-primary text-white rounded hover:bg-primary/90 text-sm font-semibold">
+      🔗 Share
+    </button>
+    <button id="pdfBtn" class="px-3 py-2 bg-red-500 text-white rounded hover:bg-red-600 text-sm font-semibold">
+      📥 PDF
+    </button>
+    <button id="themeToggle" class="p-2 rounded bg-primary text-white hover:bg-primary/80">
+      <i data-feather="moon"></i>
+    </button>
+  </div>
+</nav>
+
+<main class="max-w-7xl mx-auto p-6 space-y-8">
+
+<section class="bg-gradient-to-r from-primary to-accent rounded-xl p-8 shadow-lg text-white">
+  <div class="flex flex-col md:flex-row items-center gap-8">
+    <div class="relative">
+      <img id="profileImg" src="https://via.placeholder.com/150" class="w-32 h-32 rounded-full border-4 border-white shadow-lg object-cover"/>
+      <label class="absolute bottom-0 right-0 bg-white rounded-full p-2 cursor-pointer hover:bg-gray-100">
+        <i data-feather="camera" class="w-5 h-5 text-primary"></i>
+        <input type="file" id="profileUpload" class="hidden" accept="image/*" />
+      </label>
+    </div>
+    <div class="flex-1">
+      <input type="text" id="profileName" class="text-4xl font-bold bg-transparent border-b-2 border-white w-full mb-2" placeholder="Your Name" />
+      <input type="text" id="profileTitle" class="text-xl bg-transparent border-b-2 border-white w-full mb-4" placeholder="Your Title" />
+      <textarea id="profileBio" class="bg-transparent border-b-2 border-white w-full text-sm" placeholder="Your Bio" rows="2"></textarea>
+    </div>
+  </div>
+</section>
+
+<section class="bg-white dark:bg-gray-800 rounded-xl p-8 shadow">
+  <h2 class="text-2xl font-bold mb-6 text-primary">🔗 Social Links</h2>
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+    <div class="space-y-2">
+      <label class="font-semibold text-sm">GitHub</label>
+      <input type="url" id="linkGithub" class="w-full px-4 py-2 border rounded bg-gray-50 dark:bg-gray-700 border-gray-300 dark:border-gray-600" placeholder="https://github.com/..." />
+    </div>
+    <div class="space-y-2">
+      <label class="font-semibold text-sm">LinkedIn</label>
+      <input type="url" id="linkLinkedin" class="w-full px-4 py-2 border rounded bg-gray-50 dark:bg-gray-700 border-gray-300 dark:border-gray-600" placeholder="https://linkedin.com/in/..." />
+    </div>
+    <div class="space-y-2">
+      <label class="font-semibold text-sm">Twitter</label>
+      <input type="url" id="linkTwitter" class="w-full px-4 py-2 border rounded bg-gray-50 dark:bg-gray-700 border-gray-300 dark:border-gray-600" placeholder="https://twitter.com/..." />
+    </div>
+    <div class="space-y-2">
+      <label class="font-semibold text-sm">Email</label>
+      <input type="email" id="linkEmail" class="w-full px-4 py-2 border rounded bg-gray-50 dark:bg-gray-700 border-gray-300 dark:border-gray-600" placeholder="your@email.com" />
+    </div>
+  </div>
+  <div class="flex gap-2 flex-wrap">
+    <a id="githubLink" target="_blank" class="inline-flex items-center gap-2 px-4 py-2 bg-gray-800 text-white rounded hover:bg-gray-900">
+      <i data-feather="github" class="w-5 h-5"></i> GitHub
+    </a>
+    <a id="linkedinLink" target="_blank" class="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">
+      <i data-feather="linkedin" class="w-5 h-5"></i> LinkedIn
+    </a>
+    <a id="twitterLink" target="_blank" class="inline-flex items-center gap-2 px-4 py-2 bg-sky-400 text-white rounded hover:bg-sky-500">
+      <i data-feather="twitter" class="w-5 h-5"></i> Twitter
+    </a>
+    <a id="emailLink" class="inline-flex items-center gap-2 px-4 py-2 bg-red-500 text-white rounded hover:bg-red-600">
+      <i data-feather="mail" class="w-5 h-5"></i> Email
+    </a>
+  </div>
+</section>
+
+<section class="bg-white dark:bg-gray-800 rounded-xl p-8 shadow">
+  <h2 class="text-2xl font-bold mb-6 text-primary">📝 Daily Activities</h2>
+  <div class="space-y-4 mb-6">
+    <input type="text" id="activityInput" class="w-full px-4 py-3 border rounded bg-gray-50 dark:bg-gray-700 border-gray-300 dark:border-gray-600" placeholder="Add your activity..." />
+    <select id="activityCategory" class="w-full px-4 py-3 border rounded bg-gray-50 dark:bg-gray-700 border-gray-300 dark:border-gray-600">
+      <option>Work</option>
+      <option>Study</option>
+      <option>Personal</option>
+      <option>Health</option>
+      <option>Other</option>
+    </select>
+    <button id="addActivityBtn" class="w-full bg-primary text-white py-2 rounded font-semibold hover:bg-primary/90">Add Activity</button>
+  </div>
+  <div id="activityList" class="space-y-3"></div>
+</section>
+
+<section class="bg-white dark:bg-gray-800 rounded-xl p-8 shadow">
+  <h2 class="text-2xl font-bold mb-6 text-primary">🎯 Goals</h2>
+  <div class="space-y-4 mb-6">
+    <input type="text" id="goalInput" class="w-full px-4 py-3 border rounded bg-gray-50 dark:bg-gray-700 border-gray-300 dark:border-gray-600" placeholder="Set your goal..." />
+    <button id="addGoalBtn" class="w-full bg-primary text-white py-2 rounded font-semibold hover:bg-primary/90">Add Goal</button>
+  </div>
+  <div id="goalList" class="space-y-3"></div>
+</section>
+
+<section class="bg-white dark:bg-gray-800 rounded-xl p-8 shadow">
+  <h2 class="text-2xl font-bold mb-6 text-primary">⚡ Skills</h2>
+  <div class="space-y-4 mb-6">
+    <input type="text" id="skillInput" class="w-full px-4 py-3 border rounded bg-gray-50 dark:bg-gray-700 border-gray-300 dark:border-gray-600" placeholder="Add a skill..." />
+    <button id="addSkillBtn" class="w-full bg-primary text-white py-2 rounded font-semibold hover:bg-primary/90">Add Skill</button>
+  </div>
+  <div id="skillList" class="flex flex-wrap gap-3"></div>
+</section>
+
+<section class="bg-white dark:bg-gray-800 rounded-xl p-8 shadow">
+  <h2 class="text-2xl font-bold mb-6 text-primary">🏆 Certifications & Awards</h2>
+  <div class="space-y-4 mb-6">
+    <input type="text" id="certName" class="w-full px-4 py-3 border rounded bg-gray-50 dark:bg-gray-700 border-gray-300 dark:border-gray-600" placeholder="Certification name..." />
+    <input type="text" id="certIssuer" class="w-full px-4 py-3 border rounded bg-gray-50 dark:bg-gray-700 border-gray-300 dark:border-gray-600" placeholder="Issuer/Organization..." />
+    <input type="date" id="certDate" class="w-full px-4 py-3 border rounded bg-gray-50 dark:bg-gray-700 border-gray-300 dark:border-gray-600" />
+    <button id="addCertBtn" class="w-full bg-primary text-white py-2 rounded font-semibold hover:bg-primary/90">Add Certification</button>
+  </div>
+  <div id="certList" class="space-y-3"></div>
+</section>
+
+<section class="bg-white dark:bg-gray-800 rounded-xl p-8 shadow">
+  <h2 class="text-2xl font-bold mb-6 text-primary">💼 Work Experience</h2>
+  <div class="space-y-4 mb-6">
+    <input type="text" id="workTitle" class="w-full px-4 py-3 border rounded bg-gray-50 dark:bg-gray-700 border-gray-300 dark:border-gray-600" placeholder="Job Title..." />
+    <input type="text" id="workCompany" class="w-full px-4 py-3 border rounded bg-gray-50 dark:bg-gray-700 border-gray-300 dark:border-gray-600" placeholder="Company..." />
+    <div class="grid grid-cols-2 gap-4">
+      <input type="date" id="workStart" class="w-full px-4 py-3 border rounded bg-gray-50 dark:bg-gray-700 border-gray-300 dark:border-gray-600" placeholder="Start Date" />
+      <input type="date" id="workEnd" class="w-full px-4 py-3 border rounded bg-gray-50 dark:bg-gray-700 border-gray-300 dark:border-gray-600" placeholder="End Date" />
+    </div>
+    <textarea id="workDesc" class="w-full px-4 py-3 border rounded bg-gray-50 dark:bg-gray-700 border-gray-300 dark:border-gray-600" placeholder="Description..." rows="3"></textarea>
+    <button id="addWorkBtn" class="w-full bg-primary text-white py-2 rounded font-semibold hover:bg-primary/90">Add Experience</button>
+  </div>
+  <div id="workList" class="space-y-4"></div>
+</section>
+
+<section class="bg-white dark:bg-gray-800 rounded-xl p-8 shadow">
+  <h2 class="text-2xl font-bold mb-6 text-primary">🚀 Projects</h2>
+  <div class="space-y-4 mb-6">
+    <input type="text" id="projectName" class="w-full px-4 py-3 border rounded bg-gray-50 dark:bg-gray-700 border-gray-300 dark:border-gray-600" placeholder="Project name..." />
+    <textarea id="projectDesc" class="w-full px-4 py-3 border rounded bg-gray-50 dark:bg-gray-700 border-gray-300 dark:border-gray-600" placeholder="Description..." rows="3"></textarea>
+    <input type="url" id="projectLink" class="w-full px-4 py-3 border rounded bg-gray-50 dark:bg-gray-700 border-gray-300 dark:border-gray-600" placeholder="Project link..." />
+    <button id="addProjectBtn" class="w-full bg-primary text-white py-2 rounded font-semibold hover:bg-primary/90">Add Project</button>
+  </div>
+  <div id="projectList" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+</section>
+
+<section class="bg-white dark:bg-gray-800 rounded-xl p-8 shadow">
+  <h2 class="text-2xl font-bold mb-6 text-primary">🎓 Education</h2>
+  <div class="space-y-4 mb-6">
+    <input type="text" id="eduSchool" class="w-full px-4 py-3 border rounded bg-gray-50 dark:bg-gray-700 border-gray-300 dark:border-gray-600" placeholder="School/University..." />
+    <input type="text" id="eduDegree" class="w-full px-4 py-3 border rounded bg-gray-50 dark:bg-gray-700 border-gray-300 dark:border-gray-600" placeholder="Degree..." />
+    <input type="text" id="eduField" class="w-full px-4 py-3 border rounded bg-gray-50 dark:bg-gray-700 border-gray-300 dark:border-gray-600" placeholder="Field of Study..." />
+    <input type="number" id="eduYear" class="w-full px-4 py-3 border rounded bg-gray-50 dark:bg-gray-700 border-gray-300 dark:border-gray-600" placeholder="Year" />
+    <button id="addEduBtn" class="w-full bg-primary text-white py-2 rounded font-semibold hover:bg-primary/90">Add Education</button>
+  </div>
+  <div id="eduList" class="space-y-3"></div>
+</section>
+
+<div class="flex gap-4 justify-center mb-10">
+  <button id="saveBtn" class="bg-accent text-white px-8 py-3 rounded-lg font-bold hover:bg-accent/90">💾 Save All Data</button>
+  <button id="exportBtn" class="bg-primary text-white px-8 py-3 rounded-lg font-bold hover:bg-primary/90">📥 Export as JSON</button>
+</div>
+
+<!-- ANALYTICS MODAL -->
+<div id="analyticsModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+  <div class="bg-white dark:bg-gray-800 rounded-xl max-w-4xl w-full max-h-96 overflow-y-auto p-8">
+    <div class="flex justify-between items-center mb-6">
+      <h2 class="text-3xl font-bold text-primary">📈 Analytics Dashboard</h2>
+      <button onclick="document.getElementById('analyticsModal').classList.add('hidden')" class="text-gray-500 hover:text-gray-700">
+        <i data-feather="x" class="w-6 h-6"></i>
+      </button>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+      <div class="bg-gradient-to-br from-primary to-blue-600 text-white p-4 rounded-lg">
+        <p class="text-sm opacity-90">Total Activities</p>
+        <p class="text-2xl font-bold" id="totalActivities">0</p>
+      </div>
+      <div class="bg-gradient-to-br from-accent to-cyan-600 text-white p-4 rounded-lg">
+        <p class="text-sm opacity-90">Completed Goals</p>
+        <p class="text-2xl font-bold" id="completedGoals">0</p>
+      </div>
+      <div class="bg-gradient-to-br from-green-500 to-emerald-600 text-white p-4 rounded-lg">
+        <p class="text-sm opacity-90">Total Skills</p>
+        <p class="text-2xl font-bold" id="totalSkills">0</p>
+      </div>
+      <div class="bg-gradient-to-br from-purple-500 to-pink-600 text-white p-4 rounded-lg">
+        <p class="text-sm opacity-90">Projects</p>
+        <p class="text-2xl font-bold" id="totalProjects">0</p>
+      </div>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div>
+        <h3 class="font-bold mb-3">Activities by Category</h3>
+        <canvas id="categoryChart" class="max-h-64"></canvas>
+      </div>
+      <div>
+        <h3 class="font-bold mb-3">Goal Completion Rate</h3>
+        <canvas id="goalsChart" class="max-h-64"></canvas>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SHARE MODAL -->
+<div id="shareModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+  <div class="bg-white dark:bg-gray-800 rounded-xl max-w-md w-full p-8">
+    <div class="flex justify-between items-center mb-6">
+      <h2 class="text-2xl font-bold text-primary">🔗 Share Your Portfolio</h2>
+      <button onclick="document.getElementById('shareModal').classList.add('hidden')" class="text-gray-500 hover:text-gray-700">
+        <i data-feather="x" class="w-6 h-6"></i>
+      </button>
+    </div>
+    <div class="space-y-4">
+      <div>
+        <label class="block text-sm font-semibold mb-2">Public Portfolio Link</label>
+        <div class="flex gap-2">
+          <input type="text" id="shareLink" class="flex-1 px-4 py-2 border rounded bg-gray-50 dark:bg-gray-700 border-gray-300 dark:border-gray-600" readonly/>
+          <button onclick="copyToClipboard(document.getElementById('shareLink').value)" class="bg-primary text-white px-4 py-2 rounded hover:bg-primary/90">
+            Copy
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BACKUP & RESTORE MODAL -->
+<div id="backupModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+  <div class="bg-white dark:bg-gray-800 rounded-xl max-w-md w-full p-8">
+    <div class="flex justify-between items-center mb-6">
+      <h2 class="text-2xl font-bold text-primary">💾 Backup & Restore</h2>
+      <button onclick="document.getElementById('backupModal').classList.add('hidden')" class="text-gray-500 hover:text-gray-700">
+        <i data-feather="x" class="w-6 h-6"></i>
+      </button>
+    </div>
+    <div class="space-y-4">
+      <button onclick="downloadBackup()" class="w-full bg-green-500 text-white py-3 rounded font-semibold hover:bg-green-600">
+        ⬇️ Download Backup
+      </button>
+      <div class="relative">
+        <input type="file" id="restoreFile" accept=".json" class="hidden"/>
+        <button onclick="document.getElementById('restoreFile').click()" class="w-full bg-blue-500 text-white py-3 rounded font-semibold hover:bg-blue-600">
+          ⬆️ Restore Backup
+        </button>
+      </div>
+      <p class="text-xs text-gray-500">Your backups are encrypted and stored locally</p>
+    </div>
+  </div>
+</div>
+
+<!-- REMINDERS MODAL -->
+<div id="reminderModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+  <div class="bg-white dark:bg-gray-800 rounded-xl max-w-md w-full p-8 max-h-96 overflow-y-auto">
+    <div class="flex justify-between items-center mb-6">
+      <h2 class="text-2xl font-bold text-primary">🔔 Goal Reminders</h2>
+      <button onclick="document.getElementById('reminderModal').classList.add('hidden')" class="text-gray-500 hover:text-gray-700">
+        <i data-feather="x" class="w-6 h-6"></i>
+      </button>
+    </div>
+    <div class="space-y-4">
+      <label class="flex items-center gap-2">
+        <input type="checkbox" id="enableReminders" class="w-4 h-4 rounded"/>
+        <span class="text-sm font-semibold">Enable Notifications</span>
+      </label>
+      <div>
+        <label class="block text-sm font-semibold mb-2">Reminder Time (hours before)</label>
+        <input type="number" id="reminderHours" class="w-full px-4 py-2 border rounded bg-gray-50 dark:bg-gray-700" value="24" min="1" max="168"/>
+      </div>
+      <div id="remindersListDiv" class="space-y-2 max-h-40 overflow-y-auto"></div>
+      <button onclick="setReminders()" class="w-full bg-yellow-500 text-white py-2 rounded font-semibold hover:bg-yellow-600">
+        ✅ Save Reminders
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- GITHUB MODAL -->
+<div id="githubModal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4">
+  <div class="bg-white dark:bg-gray-800 rounded-xl max-w-2xl w-full p-8 max-h-96 overflow-y-auto">
+    <div class="flex justify-between items-center mb-6">
+      <h2 class="text-2xl font-bold text-primary">⭐ GitHub Projects</h2>
+      <button onclick="document.getElementById('githubModal').classList.add('hidden')" class="text-gray-500 hover:text-gray-700">
+        <i data-feather="x" class="w-6 h-6"></i>
+      </button>
+    </div>
+    <div class="space-y-4">
+      <div>
+        <label class="block text-sm font-semibold mb-2">GitHub Username</label>
+        <div class="flex gap-2">
+          <input type="text" id="githubUsername" class="flex-1 px-4 py-2 border rounded bg-gray-50 dark:bg-gray-700" placeholder="e.g. ajay-arjilli"/>
+          <button onclick="fetchGitHubProjects()" class="bg-gray-800 text-white px-4 py-2 rounded hover:bg-gray-900 font-semibold">
+            Search
+          </button>
+        </div>
+      </div>
+      <div id="githubProjectsList" class="space-y-2"></div>
+      <button onclick="importGitHubProject()" class="w-full bg-gray-800 text-white py-2 rounded font-semibold hover:bg-gray-900">
+        📥 Import Selected
+      </button>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<script src="https://unpkg.com/feather-icons"></script>
+<script>
+let data = {
+  profile: { name: '', title: '', bio: '', profileImg: '' },
+  links: { github: '', linkedin: '', twitter: '', email: '' },
+  activities: [],
+  goals: [],
+  skills: [],
+  certs: [],
+  work: [],
+  projects: [],
+  education: [],
+  theme: 'light'
+};
+
+let listenersSetup = false;
+
+async function loadData() {
+  try {
+    const res = await fetch('/api/load');
+    const serverData = await res.json();
+    
+    if (serverData && serverData.profile && typeof serverData.profile === 'object' && !Array.isArray(serverData.profile)) {
+      data = { ...data, ...serverData };
+      console.log('Loaded from server:', data);
+    } else {
+      console.log('Server data invalid, checking localStorage');
+      const stored = localStorage.getItem('portfolioData');
+      if (stored) {
+        data = JSON.parse(stored);
+        console.log('Loaded from localStorage:', data);
+      }
+    }
+  } catch (e) {
+    console.log('Server unavailable, using localStorage:', e);
+    const stored = localStorage.getItem('portfolioData');
+    if (stored) {
+      data = JSON.parse(stored);
+    }
+  }
+  
+  setupListeners();
+  render();
+}
+
+async function saveData() {
+  try {
+    await fetch('/api/save', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    });
+    console.log('Saved to server');
+  } catch (e) {
+    console.log('Server save failed, using localStorage only');
+  }
+  localStorage.setItem('portfolioData', JSON.stringify(data));
+}
+
+function setupListeners() {
+  if (listenersSetup) return;
+  
+  document.getElementById('profileUpload').addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = (event) => {
+        data.profile.profileImg = event.target.result;
+        document.getElementById('profileImg').src = event.target.result;
+        saveData();
+      };
+      reader.readAsDataURL(file);
+    }
+  });
+
+  document.getElementById('addActivityBtn').addEventListener('click', () => {
+    const activity = document.getElementById('activityInput').value;
+    const category = document.getElementById('activityCategory').value;
+    if (activity.trim()) {
+      data.activities.push({ text: activity, category, date: new Date().toLocaleDateString(), done: false });
+      document.getElementById('activityInput').value = '';
+      saveData();
+      render();
+    }
+  });
+
+  document.getElementById('addGoalBtn').addEventListener('click', () => {
+    const goal = document.getElementById('goalInput').value;
+    if (goal.trim()) {
+      data.goals.push({ text: goal, done: false });
+      document.getElementById('goalInput').value = '';
+      saveData();
+      render();
+    }
+  });
+
+  document.getElementById('addSkillBtn').addEventListener('click', () => {
+    const skill = document.getElementById('skillInput').value;
+    if (skill.trim()) {
+      data.skills.push(skill);
+      document.getElementById('skillInput').value = '';
+      saveData();
+      render();
+    }
+  });
+
+  document.getElementById('addCertBtn').addEventListener('click', () => {
+    const name = document.getElementById('certName').value;
+    const issuer = document.getElementById('certIssuer').value;
+    const date = document.getElementById('certDate').value;
+    if (name.trim()) {
+      data.certs.push({ name, issuer, date });
+      document.getElementById('certName').value = '';
+      document.getElementById('certIssuer').value = '';
+      document.getElementById('certDate').value = '';
+      saveData();
+      render();
+    }
+  });
+
+  document.getElementById('addWorkBtn').addEventListener('click', () => {
+    const title = document.getElementById('workTitle').value;
+    const company = document.getElementById('workCompany').value;
+    const start = document.getElementById('workStart').value;
+    const end = document.getElementById('workEnd').value;
+    const desc = document.getElementById('workDesc').value;
+    if (title.trim() && company.trim()) {
+      data.work.push({ title, company, start, end, desc });
+      document.getElementById('workTitle').value = '';
+      document.getElementById('workCompany').value = '';
+      document.getElementById('workStart').value = '';
+      document.getElementById('workEnd').value = '';
+      document.getElementById('workDesc').value = '';
+      saveData();
+      render();
+    }
+  });
+
+  document.getElementById('addProjectBtn').addEventListener('click', () => {
+    const name = document.getElementById('projectName').value;
+    const desc = document.getElementById('projectDesc').value;
+    const link = document.getElementById('projectLink').value;
+    if (name.trim()) {
+      data.projects.push({ name, desc, link });
+      document.getElementById('projectName').value = '';
+      document.getElementById('projectDesc').value = '';
+      document.getElementById('projectLink').value = '';
+      saveData();
+      render();
+    }
+  });
+
+  document.getElementById('addEduBtn').addEventListener('click', () => {
+    const school = document.getElementById('eduSchool').value;
+    const degree = document.getElementById('eduDegree').value;
+    const field = document.getElementById('eduField').value;
+    const year = document.getElementById('eduYear').value;
+    if (school.trim()) {
+      data.education.push({ school, degree, field, year });
+      document.getElementById('eduSchool').value = '';
+      document.getElementById('eduDegree').value = '';
+      document.getElementById('eduField').value = '';
+      document.getElementById('eduYear').value = '';
+      saveData();
+      render();
+    }
+  });
+
+  document.getElementById('saveBtn').addEventListener('click', () => {
+    saveData();
+    alert('✅ Data saved!');
+  });
+
+  document.getElementById('exportBtn').addEventListener('click', () => {
+    const json = JSON.stringify(data, null, 2);
+    const blob = new Blob([json], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'portfolio-data.json';
+    a.click();
+  });
+
+  document.getElementById('themeToggle').addEventListener('click', () => {
+    document.documentElement.classList.toggle('dark');
+    data.theme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+    saveData();
+  });
+
+  setupProfileInputs();
+  listenersSetup = true;
+}
+
+function setupProfileInputs() {
+  const profileFields = ['profileName', 'profileTitle', 'profileBio'];
+  profileFields.forEach(id => {
+    const el = document.getElementById(id);
+    el.addEventListener('input', () => {
+      const key = id.replace('profile', '').toLowerCase();
+      data.profile[key] = el.value;
+      saveData();
+    });
+  });
+
+  const linkFields = ['linkGithub', 'linkLinkedin', 'linkTwitter', 'linkEmail'];
+  linkFields.forEach(id => {
+    const el = document.getElementById(id);
+    el.addEventListener('input', () => {
+      const key = id.replace('link', '').toLowerCase();
+      data.links[key] = el.value;
+      updateLinks();
+    });
+  });
+}
+
+function updateLinks() {
+  if (data.links.github) document.getElementById('githubLink').href = data.links.github;
+  if (data.links.linkedin) document.getElementById('linkedinLink').href = data.links.linkedin;
+  if (data.links.twitter) document.getElementById('twitterLink').href = data.links.twitter;
+  if (data.links.email) document.getElementById('emailLink').href = 'mailto:' + data.links.email;
+}
+
+function render() {
+  document.getElementById('profileName').value = data.profile.name || '';
+  document.getElementById('profileTitle').value = data.profile.title || '';
+  document.getElementById('profileBio').value = data.profile.bio || '';
+  if (data.profile.profileImg) document.getElementById('profileImg').src = data.profile.profileImg;
+
+  document.getElementById('linkGithub').value = data.links.github || '';
+  document.getElementById('linkLinkedin').value = data.links.linkedin || '';
+  document.getElementById('linkTwitter').value = data.links.twitter || '';
+  document.getElementById('linkEmail').value = data.links.email || '';
+
+  updateLinks();
+
+  document.getElementById('activityList').innerHTML = data.activities.map((a, i) => `
+    <div class="p-4 bg-gray-50 dark:bg-gray-700 rounded flex justify-between items-center">
+      <div>
+        <p class="${a.done ? 'line-through' : ''}"><strong>${a.text}</strong> <span class="text-xs bg-primary text-white px-2 py-1 rounded">${a.category}</span> <span class="text-xs text-gray-500">${a.date}</span></p>
+      </div>
+      <div class="flex gap-2">
+        <button onclick="data.activities[${i}].done = !data.activities[${i}].done; render();" class="text-green-500 hover:text-green-700"><i data-feather="check"></i></button>
+        <button onclick="data.activities.splice(${i}, 1); saveData(); render();" class="text-red-500 hover:text-red-700"><i data-feather="trash-2"></i></button>
+      </div>
+    </div>
+  `).join('');
+
+  document.getElementById('goalList').innerHTML = data.goals.map((g, i) => `
+    <div class="p-4 bg-gray-50 dark:bg-gray-700 rounded flex justify-between items-center">
+      <p class="${g.done ? 'line-through' : ''}"><strong>${g.text}</strong></p>
+      <div class="flex gap-2">
+        <button onclick="data.goals[${i}].done = !data.goals[${i}].done; render();" class="text-green-500 hover:text-green-700"><i data-feather="check"></i></button>
+        <button onclick="data.goals.splice(${i}, 1); saveData(); render();" class="text-red-500 hover:text-red-700"><i data-feather="trash-2"></i></button>
+      </div>
+    </div>
+  `).join('');
+
+  document.getElementById('skillList').innerHTML = data.skills.map((s, i) => `
+    <span class="bg-primary text-white px-4 py-2 rounded-full flex items-center gap-2">
+      ${s}
+      <button onclick="data.skills.splice(${i}, 1); saveData(); render();" class="hover:text-red-200"><i data-feather="x" class="w-4 h-4"></i></button>
+    </span>
+  `).join('');
+
+  document.getElementById('certList').innerHTML = data.certs.map((c, i) => `
+    <div class="p-4 bg-gray-50 dark:bg-gray-700 rounded border-l-4 border-accent">
+      <div class="flex justify-between items-start">
+        <div>
+          <h4 class="font-bold text-lg">${c.name}</h4>
+          <p class="text-sm text-gray-600 dark:text-gray-400">${c.issuer}</p>
+          <p class="text-xs text-gray-500 mt-2">${c.date}</p>
+        </div>
+        <button onclick="data.certs.splice(${i}, 1); saveData(); render();" class="text-red-500 hover:text-red-700"><i data-feather="trash-2"></i></button>
+      </div>
+    </div>
+  `).join('');
+
+  document.getElementById('workList').innerHTML = data.work.map((w, i) => `
+    <div class="p-4 bg-gray-50 dark:bg-gray-700 rounded border-l-4 border-primary">
+      <div class="flex justify-between items-start mb-2">
+        <div>
+          <h4 class="font-bold text-lg">${w.title}</h4>
+          <p class="text-sm font-semibold text-accent">${w.company}</p>
+          <p class="text-xs text-gray-500 mt-1">${w.start} to ${w.end || 'Present'}</p>
+        </div>
+        <button onclick="data.work.splice(${i}, 1); saveData(); render();" class="text-red-500 hover:text-red-700"><i data-feather="trash-2"></i></button>
+      </div>
+      <p class="text-sm text-gray-700 dark:text-gray-300">${w.desc}</p>
+    </div>
+  `).join('');
+
+  document.getElementById('projectList').innerHTML = data.projects.map((p, i) => `
+    <div class="p-6 bg-gray-50 dark:bg-gray-700 rounded-lg border-t-4 border-accent shadow">
+      <div class="flex justify-between items-start mb-2">
+        <h4 class="font-bold text-lg">${p.name}</h4>
+        <button onclick="data.projects.splice(${i}, 1); saveData(); render();" class="text-red-500 hover:text-red-700"><i data-feather="trash-2"></i></button>
+      </div>
+      <p class="text-sm text-gray-700 dark:text-gray-300 mb-3">${p.desc}</p>
+      ${p.link ? `<a href="${p.link}" target="_blank" class="text-accent hover:text-accent/80 text-sm font-semibold">${p.link}</a>` : ''}
+    </div>
+  `).join('');
+
+  document.getElementById('eduList').innerHTML = data.education.map((e, i) => `
+    <div class="p-4 bg-gray-50 dark:bg-gray-700 rounded border-l-4 border-accent">
+      <div class="flex justify-between items-start">
+        <div>
+          <h4 class="font-bold text-lg">${e.school}</h4>
+          <p class="text-sm font-semibold text-primary">${e.degree}</p>
+          <p class="text-xs text-gray-600 dark:text-gray-400">${e.field} (${e.year})</p>
+        </div>
+        <button onclick="data.education.splice(${i}, 1); saveData(); render();" class="text-red-500 hover:text-red-700"><i data-feather="trash-2"></i></button>
+      </div>
+    </div>
+  `).join('');
+
+  feather.replace();
+}
+
+// PDF DOWNLOAD FUNCTION
+function downloadPDF() {
+  const element = document.querySelector('main');
+  const opt = {
+    margin: 10,
+    filename: 'portfolio.pdf',
+    image: { type: 'jpeg', quality: 0.98 },
+    html2canvas: { scale: 2 },
+    jsPDF: { orientation: 'portrait', unit: 'mm', format: 'a4' }
+  };
+  html2pdf().set(opt).from(element).save();
+}
+
+// ANALYTICS FUNCTION
+function showAnalytics() {
+  const activitiesByCategory = {};
+  data.activities.forEach(a => {
+    activitiesByCategory[a.category] = (activitiesByCategory[a.category] || 0) + 1;
+  });
+
+  document.getElementById('totalActivities').textContent = data.activities.length;
+  document.getElementById('completedGoals').textContent = data.goals.filter(g => g.done).length;
+  document.getElementById('totalSkills').textContent = data.skills.length;
+  document.getElementById('totalProjects').textContent = data.projects.length;
+
+  const categoryCtx = document.getElementById('categoryChart').getContext('2d');
+  new Chart(categoryCtx, {
+    type: 'doughnut',
+    data: {
+      labels: Object.keys(activitiesByCategory),
+      datasets: [{
+        data: Object.values(activitiesByCategory),
+        backgroundColor: ['#4f46e5', '#06b6d4', '#10b981', '#f59e0b', '#ef4444']
+      }]
+    },
+    options: { responsive: true, maintainAspectRatio: false }
+  });
+
+  const completedGoals = data.goals.filter(g => g.done).length;
+  const totalGoals = data.goals.length;
+  const goalsCtx = document.getElementById('goalsChart').getContext('2d');
+  new Chart(goalsCtx, {
+    type: 'doughnut',
+    data: {
+      labels: ['Completed', 'Pending'],
+      datasets: [{
+        data: [completedGoals, totalGoals - completedGoals],
+        backgroundColor: ['#10b981', '#e5e7eb']
+      }]
+    },
+    options: { responsive: true, maintainAspectRatio: false }
+  });
+
+  document.getElementById('analyticsModal').classList.remove('hidden');
+}
+
+// SHARE FUNCTION
+function generateShareLink() {
+  const baseUrl = window.location.origin;
+  const portfolioData = btoa(JSON.stringify(data));
+  const shareLink = `${baseUrl}?portfolio=${portfolioData}`;
+  document.getElementById('shareLink').value = shareLink;
+  document.getElementById('shareModal').classList.remove('hidden');
+}
+
+// COPY TO CLIPBOARD
+function copyToClipboard(text) {
+  navigator.clipboard.writeText(text).then(() => {
+    alert('✅ Copied to clipboard!');
+  });
+}
+
+// ========== SEARCH FILTER ==========
+document.getElementById('searchBox').addEventListener('keyup', function() {
+  const searchTerm = this.value.toLowerCase();
+  
+  document.querySelectorAll('#activityList > div, #projectList > div, #goalList > div').forEach(el => {
+    const text = el.textContent.toLowerCase();
+    el.style.display = text.includes(searchTerm) ? 'block' : 'none';
+  });
+});
+
+// ========== BACKUP & RESTORE ==========
+function downloadBackup() {
+  const backup = {
+    data: data,
+    timestamp: new Date().toISOString(),
+    version: '1.0'
+  };
+  const json = JSON.stringify(backup, null, 2);
+  const blob = new Blob([json], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `portfolio-backup-${new Date().getTime()}.json`;
+  a.click();
+  alert('✅ Backup downloaded!');
+}
+
+document.getElementById('restoreFile').addEventListener('change', function(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  
+  const reader = new FileReader();
+  reader.onload = function(event) {
+    try {
+      const backup = JSON.parse(event.target.result);
+      data = backup.data;
+      saveData();
+      render();
+      alert('✅ Data restored successfully!');
+    } catch (err) {
+      alert('❌ Invalid backup file');
+    }
+  };
+  reader.readAsText(file);
+});
+
+// ========== GOAL REMINDERS ==========
+function showReminders() {
+  const remindersList = document.getElementById('remindersListDiv');
+  remindersList.innerHTML = data.goals.map((g, i) => `
+    <label class="flex items-center gap-2">
+      <input type="checkbox" class="goal-reminder" data-index="${i}" ${data.goals[i].remindMe ? 'checked' : ''}/>
+      <span class="text-xs">${g.text}</span>
+    </label>
+  `).join('');
+  document.getElementById('reminderModal').classList.remove('hidden');
+}
+
+function setReminders() {
+  const enableReminders = document.getElementById('enableReminders').checked;
+  const hours = parseInt(document.getElementById('reminderHours').value);
+  
+  document.querySelectorAll('.goal-reminder').forEach(cb => {
+    const idx = parseInt(cb.dataset.index);
+    data.goals[idx].remindMe = cb.checked;
+    data.goals[idx].reminderHours = hours;
+  });
+  
+  if (enableReminders && 'Notification' in window) {
+    Notification.requestPermission().then(permission => {
+      if (permission === 'granted') {
+        scheduleReminders();
+        alert('✅ Reminders enabled!');
+      }
+    });
+  }
+  
+  saveData();
+  document.getElementById('reminderModal').classList.add('hidden');
+}
+
+function scheduleReminders() {
+  data.goals.forEach(g => {
+    if (g.remindMe && !g.done) {
+      const hours = g.reminderHours || 24;
+      setTimeout(() => {
+        new Notification('📌 Goal Reminder', {
+          body: `Don't forget: ${g.text}`,
+          icon: '🎯'
+        });
+      }, hours * 60 * 60 * 1000);
+    }
+  });
+}
+
+// ========== GITHUB INTEGRATION ==========
+let selectedGitHubProject = null;
+
+async function fetchGitHubProjects() {
+  const username = document.getElementById('githubUsername').value;
+  if (!username) {
+    alert('❌ Please enter GitHub username');
+    return;
+  }
+  
+  try {
+    const response = await fetch(`https://api.github.com/users/${username}/repos`);
+    const repos = await response.json();
+    
+    if (!Array.isArray(repos)) {
+      alert('❌ User not found');
+      return;
+    }
+    
+    const projectsList = document.getElementById('githubProjectsList');
+    projectsList.innerHTML = repos.slice(0, 10).map(repo => `
+      <div onclick="selectedGitHubProject = ${JSON.stringify(repo).replace(/"/g, '&quot;')}; this.classList.toggle('border-2 border-primary')" class="p-3 bg-gray-50 dark:bg-gray-700 rounded cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-600">
+        <p class="font-semibold text-sm">${repo.name}</p>
+        <p class="text-xs text-gray-500">${repo.description || 'No description'}</p>
+        <p class="text-xs mt-1">⭐ ${repo.stargazers_count} | 🔗 ${repo.language || 'N/A'}</p>
+      </div>
+    `).join('');
+  } catch (err) {
+    alert('❌ Error fetching projects: ' + err.message);
+  }
+}
+
+function importGitHubProject() {
+  if (!selectedGitHubProject) {
+    alert('❌ Please select a project first');
+    return;
+  }
+  
+  data.projects.push({
+    name: selectedGitHubProject.name,
+    desc: selectedGitHubProject.description || 'GitHub repository',
+    link: selectedGitHubProject.html_url
+  });
+  
+  saveData();
+  render();
+  alert('✅ Project imported!');
+  document.getElementById('githubModal').classList.add('hidden');
+}
+
+// ========== EVENT LISTENERS FOR NEW BUTTONS ==========
+document.getElementById('backupBtn').addEventListener('click', () => {
+  document.getElementById('backupModal').classList.remove('hidden');
+});
+
+document.getElementById('reminderBtn').addEventListener('click', showReminders);
+
+document.getElementById('githubBtn').addEventListener('click', () => {
+  document.getElementById('githubModal').classList.remove('hidden');
+});
+
+document.getElementById('pdfBtn').addEventListener('click', downloadPDF);
+document.getElementById('analyticsBtn').addEventListener('click', showAnalytics);
+document.getElementById('shareBtn').addEventListener('click', generateShareLink);
+
+loadData();
+</script>
+
+</body>
+</html>

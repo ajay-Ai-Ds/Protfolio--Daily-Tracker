@@ -1,0 +1,29 @@
+{
+  "profile": {
+    "name": "Ajay Arjilli ",
+    "title": "Student/FreeLancer",
+    "bio": "CSE-AI&DataScience Student at KIET Kakinada || DSA Enthusiast || Learning AI Tools ",
+    "profileImg": ""
+  },
+  "links": {
+    "github": "https://github.com/ajay-Ai-Ds",
+    "linkedin": "https://www.linkedin.com/in/ajay-arjilli-519017326?utm_source=share_via&utm_content=profile&utm_medium=member_android",
+    "twitter": "",
+    "email": "arjilliajay@gmail.com"
+  },
+  "activities": [
+    {
+      "text": "Today i learn about Git & Github commands",
+      "category": "Study",
+      "date": "6/2/2026",
+      "done": false
+    }
+  ],
+  "goals": [],
+  "skills": [],
+  "certs": [],
+  "work": [],
+  "projects": [],
+  "education": [],
+  "theme": "light"
+}

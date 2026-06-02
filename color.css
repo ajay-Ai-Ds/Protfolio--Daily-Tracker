@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Academic Atlas | Ajay Arjilli</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/feather-icons"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: '#4f46e5'
+          }
+        }
+      }
+    }
+  </script>
+</head>
+
+<body class="bg-gray-100 dark:bg-gray-900 text-gray-800 dark:text-gray-200 transition">
+
+<!-- NAVBAR -->
+<nav class="bg-white dark:bg-gray-800 shadow px-6 py-4 flex justify-between items-center">
+  <h1 class="text-xl font-bold text-primary">Academic Atlas</h1>
+  <div class="flex items-center gap-4">
+    <button id="themeToggle" class="p-2 rounded bg-primary text-white">
+      <i data-feather="moon"></i>
+    </button>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main class="max-w-7xl mx-auto p-6 space-y-12">
+
+<!-- PROFILE -->
+<section class="bg-white dark:bg-gray-800 rounded-xl p-6 shadow flex items-center gap-6">
+  <img src="https://static.photos/technology/200x200/42" class="w-24 h-24 rounded-full border-4 border-primary"/>
+  <div>
+    <h2 class="text-2xl font-bold">Ajay Arjilli</h2>
+    <p class="text-primary font-medium">B.Tech AI & DS – KIET College</p>
+    <p class="text-sm text-gray-500">Academic Productivity System</p>
+  </div>
+</section>
+
+<!-- DASHBOARD -->
+<section>
+  <h2 class="text-2xl font-bold mb-4">Dashboard</h2>
+  <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+    <div class="card" id="totalActivities"></div>
+    <div class="card" id="totalGoals"></div>
+    <div class="card" id="completedGoals"></div>
+    <div class="card" id="aiInsight"></div>
+  </div>
+</section>
+
+<!-- ADD ACTIVITY -->
+<section class="bg-white dark:bg-gray-800 rounded-xl p-6 shadow">
+  <h2 class="text-xl font-bold mb-4">Add Activity</h2>
+  <form id="activityForm" class="grid md:grid-cols-3 gap-4">
+    <input id="activityTitle" placeholder="Activity Title" class="input" required />
+    <select id="activityCategory" class="input">
+      <option>Study</option>
+      <option>Project</option>
+      <option>Exercise</option>
+      <option>Other</option>
+    </select>
+    <button class="bg-primary text-white rounded px-4 py-2">Add</button>
+  </form>
+</section>
+
+<!-- ACTIVITIES -->
+<section class="bg-white dark:bg-gray-800 rounded-xl p-6 shadow">
+  <h2 class="text-xl font-bold mb-4">Activities</h2>
+  <ul id="activityList" class="space-y-2"></ul>
+</section>
+
+<!-- ADD GOAL -->
+<section class="bg-white dark:bg-gray-800 rounded-xl p-6 shadow">
+  <h2 class="text-xl font-bold mb-4">Add Goal</h2>
+  <form id="goalForm" class="grid md:grid-cols-3 gap-4">
+    <input id="goalTitle" placeholder="Goal Title" class="input" required />
+    <input id="goalDeadline" type="date" class="input" />
+    <button class="bg-primary text-white rounded px-4 py-2">Add</button>
+  </form>
+</section>
+
+<!-- GOALS -->
+<section class="bg-white dark:bg-gray-800 rounded-xl p-6 shadow">
+  <h2 class="text-xl font-bold mb-4">Goals</h2>
+  <ul id="goalList" class="space-y-2"></ul>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="text-center py-6 text-sm text-gray-500">
+  Academic Atlas © 2026 | Ajay Arjilli
+</footer>
+
+<!-- SCRIPT -->
+<script>
+feather.replace()
+
+const qs = id => document.getElementById(id)
+
+const get = key => JSON.parse(localStorage.getItem(key)) || []
+const set = (key,val) => localStorage.setItem(key, JSON.stringify(val))
+
+function renderDashboard(){
+  const acts = get("activities")
+  const goals = get("goals")
+  const done = goals.filter(g=>g.done).length
+
+  qs("totalActivities").innerHTML = card("Total Activities", acts.length)
+  qs("totalGoals").innerHTML = card("Goals Set", goals.length)
+  qs("completedGoals").innerHTML = card("Completed Goals", done)
+  qs("aiInsight").innerHTML = card("AI Insight", insight(acts.length))
+}
+
+function card(title,value){
+  return `<div class="bg-gray-50 dark:bg-gray-700 p-6 rounded-xl shadow">
+    <p class="text-sm text-gray-400">${title}</p>
+    <p class="text-3xl font-bold mt-2">${value}</p>
+  </div>`
+}
+
+function insight(n){
+  if(n>7) return "High Consistency 🔥"
+  if(n>3) return "Good Progress 🙂"
+  return "Needs Improvement ⚠️"
+}
+
+function renderActivities(){
+  qs("activityList").innerHTML = get("activities").map(a=>`
+    <li class="p-3 bg-gray-100 dark:bg-gray-700 rounded flex justify-between">
+      <span>${a.title} (${a.category})</span>
+      <span class="text-sm text-gray-400">${a.date}</span>
+    </li>
+  `).join("")
+}
+
+function renderGoals(){
+  qs("goalList").innerHTML = get("goals").map((g,i)=>`
+    <li class="p-3 bg-gray-100 dark:bg-gray-700 rounded flex justify-between">
+      <span>${g.title} – ${g.deadline}</span>
+      <button onclick="completeGoal(${i})" class="text-green-500">Done</button>
+    </li>
+  `).join("")
+}
+
+function completeGoal(i){
+  const goals = get("goals")
+  goals[i].done = true
+  set("goals",goals)
+  init()
+}
+
+qs("activityForm").onsubmit = e=>{
+  e.preventDefault()
+  const acts = get("activities")
+  acts.push({
+    title: qs("activityTitle").value,
+    category: qs("activityCategory").value,
+    date: new Date().toLocaleDateString()
+  })
+  set("activities",acts)
+  e.target.reset()
+  init()
+}
+
+qs("goalForm").onsubmit = e=>{
+  e.preventDefault()
+  const goals = get("goals")
+  goals.push({
+    title: qs("goalTitle").value,
+    deadline: qs("goalDeadline").value,
+    done:false
+  })
+  set("goals",goals)
+  e.target.reset()
+  init()
+}
+
+qs("themeToggle").onclick = ()=>{
+  document.documentElement.classList.toggle("dark")
+}
+
+function init(){
+  renderDashboard()
+  renderActivities()
+  renderGoals()
+}
+
+init()
+</script>
+
+<style>
+.input{
+  padding:10px;
+  border-radius:6px;
+  background:#f3f4f6;
+  color:#000;
+}
+.dark .input{
+  background:#374151;
+  color:#fff;
+}
+</style>
+
+</body>
+</html>

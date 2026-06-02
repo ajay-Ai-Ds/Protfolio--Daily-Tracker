@@ -1,0 +1,24 @@
+{
+  "name": "portfolio-tracker",
+  "version": "1.0.0",
+  "description": "Portfolio and daily activity tracker",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "keywords": [
+    "portfolio",
+    "tracker"
+  ],
+  "author": "Ajay Arjilli",
+  "license": "MIT",
+  "dependencies": {
+    "axios": "^1.16.1",
+    "chart.js": "^4.5.1",
+    "express": "^4.18.2",
+    "html2canvas": "^1.4.1",
+    "jspdf": "^4.2.1",
+    "octokit": "^5.0.5"
+  }
+}
